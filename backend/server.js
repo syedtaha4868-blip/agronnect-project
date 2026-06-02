@@ -17,8 +17,18 @@ connectCloudinary()
 
 // middlewares 
 app.use(express.json())
-app.use(cors())
+app.use(cors({
+    origin: [
+        "https://agronnect-shop.onrender.com",
+        "https://agronnect-admin.onrender.com",
+        "http://localhost:5173" // Local testing ke liye safe side par
+    ],
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE"]
+}));
 
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 // api endpoints
 app.use('/api/user', userRouter);
 app.use('/api/product', productRouter);
