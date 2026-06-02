@@ -9,7 +9,7 @@ export const ShopContext = createContext();
 const ShopContextProvider = ( props ) => {
   const currency = '$';
   const deliveryFee = 10;
-  const backendUrl = "https://agronnect-project-1.onrender.com";
+  const backendUrl = "https://agronnect-project.onrender.com";
   const [search,setSearch] = useState('');
   const [showSearch,setShowSearch] = useState(false);
   const [products, setProducts] = useState([]);
