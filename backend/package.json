@@ -8,6 +8,7 @@
     "dev": "nodemon server.js"
   },
   "dependencies": {
+    "bcrypt": "^5.1.1",
     "cloudinary": "^2.2.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
@@ -15,6 +16,7 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.4.0",
     "razorpay": "^2.9.2",
-    "stripe": "^14.25.0"
+    "stripe": "^14.25.0",
+    "validator": "^13.12.0"
   }
 }
