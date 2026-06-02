@@ -15,27 +15,26 @@ const port = process.env.PORT || 4000
 connectDB()
 connectCloudinary()
 
-// middlewares 
-app.use(express.json())
+// === MIDDLEWARES (CORRECT ORDER) ===
+
+// 1. CORS hamesha sab se upar hona chahiye bypass settings ke saath!
 app.use(cors({
-    origin: [
-        "https://agronnect-shop.onrender.com",
-        "https://agronnect-admin.onrender.com",
-        "http://localhost:5173" // Local testing ke liye safe side par
-    ],
+    origin: '*',
     credentials: true,
-    methods: ["GET", "POST", "PUT", "DELETE"]
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization", "token"]
 }));
 
+// 2. Body parsers uske baad aane chahiye
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-// api endpoints
+
+// === API ENDPOINTS ===
 app.use('/api/user', userRouter);
 app.use('/api/product', productRouter);
 app.use('/api/cart', cartRouter);
 app.use('/api/order', orderRouter);
 app.use(reviewRouter);
-
 
 app.get('/', (req, res) => {
     res.send("API Working")
